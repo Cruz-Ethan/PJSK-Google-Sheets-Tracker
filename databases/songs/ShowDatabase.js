@@ -19,9 +19,14 @@ class Show {
     #song
     #difficulty
     #showType
+    #flat
+    #multipleFingers
+    #monitor
     #noteSpeed
     #team
     #time
+    #friction
+    #weak
     #score
     #rank
     #failed
@@ -39,11 +44,16 @@ class Show {
         song,
         difficulty,
         showType,
+        flat,
+        multipleFingers,
+        monitor,
         noteSpeed,
         team,
         timeString,
-        score,
+        friction,
+        weak,
         rank,
+        score,
         failed,
         interruptions,
         attempts,
@@ -57,8 +67,13 @@ class Show {
         if(!show) throw new MissingValueError('Show', 'show', show)
         if(!song) throw new MissingValueError('Show', 'song', show)
         if(!difficulty) throw new MissingValueError('Show', 'difficulty', show)
+        if(typeof flat !== "boolean") throw new MissingValueError('Show', 'flat', show)
+        if(typeof multipleFingers !== "boolean") throw new MissingValueError('Show', 'multipleFingers', show)
+        if(typeof monitor !== "boolean") throw new MissingValueError('Show', 'monitor', show)
         if(!noteSpeed) throw new MissingValueError('Show', 'noteSpeed', show)
         if(!timeString) throw new MissingValueError('Show', 'timeString', show)
+        if(typeof friction !== "boolean") throw new MissingValueError('Show', 'friction', show)
+        if(typeof weak !== "boolean") throw new MissingValueError('Show', 'weak', show)
         if(typeof score !== "number") throw new MissingValueError('Show', 'score', show)
         if(!rank) throw new MissingValueError('Show', 'rank', show)
         if(typeof failed !== "boolean") throw new MissingValueError('Show', 'failed', show)
@@ -180,9 +195,14 @@ class Show {
         this.#song = song
         this.#difficulty = difficulty
         this.#showType = showType
+        this.#flat = flat
+        this.#multipleFingers = multipleFingers
+        this.#monitor = monitor
         this.#noteSpeed = noteSpeed
         this.#team = team
         this.#time = getDate(timeString)
+        this.#friction = friction
+        this.#weak = weak
         this.#score = score
         this.#rank = rank
         this.#failed = failed
@@ -209,9 +229,14 @@ class Show {
     get song() { return this.#song }
     get difficulty() { return this.#difficulty }
     get showType() { return this.#showType }
+    get flat() { return this.#flat }
+    get multipleFingers() { return this.#multipleFingers }
+    get monitor() { return this.#monitor }
     get noteSpeed() { return this.#noteSpeed }
     get team() { return this.#team }
     get time() { return this.#time }
+    get weak() { return this.#weak }
+    get friction() { return this.#friction }
     get score() { return this.#score }
     get rank() { return this.#rank }
     get failed() { return this.#failed }
@@ -265,10 +290,10 @@ export default class ShowDatabase {
                 ShowDatabase.#difficultyDatabase.getDifficulty(row.c[2].v),
                 ShowDatabase.#showTypeDatabase.getShowType(row.c[3].v),
                 row.c[4].v,
-                ShowDatabase.#teamDatabase.getTeam(row.c[5].v),
+                row.c[5].v,
                 row.c[6].v,
                 row.c[7].v,
-                row.c[8].v,
+                ShowDatabase.#teamDatabase.getTeam(row.c[8].v),
                 row.c[9].v,
                 row.c[10].v,
                 row.c[11].v,
@@ -278,6 +303,11 @@ export default class ShowDatabase {
                 row.c[15].v,
                 row.c[16].v,
                 row.c[17].v,
+                row.c[18].v,
+                row.c[19].v,
+                row.c[20].v,
+                row.c[21].v,
+                row.c[22].v,
             ))
         }
         return ShowDatabase.#instance

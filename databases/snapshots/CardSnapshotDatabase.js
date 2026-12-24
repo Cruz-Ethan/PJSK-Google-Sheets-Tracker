@@ -215,12 +215,12 @@ export default class CardSnapshotDatabase {
             const rows = await database.getObjects(CardSnapshotDatabase.#sheetName, false)
             rows.forEach(row => new CardSnapshot(
                 CardSnapshotDatabase.#cardDatabase.getCard(row.c[0].v),
-                row.c[1].v,
                 row.c[2].v,
                 row.c[3].v,
                 row.c[4].v,
                 row.c[5].v,
                 row.c[6].v,
+                row.c[7].v,
             ))
         }
         return CardSnapshotDatabase.#instance

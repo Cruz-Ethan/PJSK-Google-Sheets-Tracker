@@ -7,10 +7,15 @@ import RarityDatabase from "./RarityDatabase.js"
 import MissingValueError from "../../errors/MissingValueError.js"
 import MissingReferenceError from "../../errors/MissingReferenceError.js"
 import InvalidValueError from "../../errors/InvalidValueError.js"
+import URLVerifier from "../generics/URLVerifier.js"
+import InvalidURLError from "../../errors/InvalidURLError.js"
 
 class Card {
     static #cards = []
+    static #URL_HEADER = 'https://cruz-ethan.github.io/PJSK-Images/cards/'
+
     #card
+    #id
     #character
     #supportUnit
     #attribute
@@ -21,22 +26,20 @@ class Card {
 
     constructor(
         card,
+        id,
         character,
         supportUnit,
         attribute,
         skillType,
-        rarity,
-        untrainedUrl,
-        trainedUrl
+        rarity
     ) {
         if (!card) throw new MissingValueError('Card', 'card', card)
+        if (!id) throw new MissingValueError('Card', 'id', card)
         if (!character) throw new MissingValueError('Card', 'character', card)
         if (!supportUnit) throw new MissingValueError('Card', 'supportUnit', card)
         if (!attribute) throw new MissingValueError('Card', 'attribute', card)
         if (!skillType) throw new MissingValueError('Card', 'skillType', card)
         if (!rarity) throw new MissingValueError('Card', 'rarity', card)
-        if (!untrainedUrl) throw new MissingValueError('Card', 'untrainedUrl', card)
-        if (!trainedUrl) throw new MissingValueError('Card', 'trainedUrl', card)
 
         if (character.supportUnit.supportUnit !== 'VIRTUAL SINGER' && character.supportUnit !== supportUnit) {
             throw new InvalidValueError(
@@ -77,14 +80,28 @@ class Card {
             }
         }
 
+        const untrainedURL = `${Card.#URL_HEADER}${String(id).padStart(4, '0')}.png`
+        if (!URLVerifier.isValidURL(untrainedURL)) {
+            throw new InvalidURLError(untrainedURL)
+        }
+
+        let trainedURL = untrainedURL
+        if (rarity.rarity === '4 star' || rarity.rarity === '3 star') {
+            trainedURL = `${Card.#URL_HEADER}${String(id).padStart(4, '0')}t.png`
+            if (!URLVerifier.isValidURL(trainedURL)) {
+                throw new InvalidURLError(trainedURL)
+            }
+        }
+
         this.#card = card
+        this.#id = id
         this.#character = character
         this.#supportUnit = supportUnit
         this.#attribute = attribute
         this.#skillType = skillType
         this.#rarity = rarity
-        this.#untrainedUrl = untrainedUrl
-        this.#trainedUrl = trainedUrl
+        this.#untrainedUrl = untrainedURL
+        this.#trainedUrl = trainedURL
 
         if (!Card.#cards) {
             Card.#cards = []
@@ -96,6 +113,7 @@ class Card {
         return Card.#cards
     }
 
+    get id() { return this.#id }
     get card() { return this.#card }
     get character() { return this.#character }
     get supportUnit() { return this.#supportUnit }
@@ -146,12 +164,12 @@ export default class CardDatabase {
             const rows = await database.getObjects(CardDatabase.#sheetName)
             rows.forEach(row => new Card(
                 row.c[0].v,
-                CardDatabase.#characterDatabase.getCharacter(row.c[1].v),
-                CardDatabase.#supportUnitDatabase.getSupportUnit(row.c[2].v),
-                CardDatabase.#attributeDatabase.getAttribute(row.c[3].v),
-                CardDatabase.#skillTypeDatabase.getSkillType(row.c[4].v),
-                CardDatabase.#rarityDatabase.getRarity(row.c[5].v),
-                row.c[6].v, row.c[7].v
+                row.c[1].v,
+                CardDatabase.#characterDatabase.getCharacter(row.c[2].v),
+                CardDatabase.#supportUnitDatabase.getSupportUnit(row.c[3].v),
+                CardDatabase.#attributeDatabase.getAttribute(row.c[4].v),
+                CardDatabase.#skillTypeDatabase.getSkillType(row.c[5].v),
+                CardDatabase.#rarityDatabase.getRarity(row.c[6].v)
             ))
         }
         return CardDatabase.#instance
@@ -161,10 +179,10 @@ export default class CardDatabase {
         return [...Card.getCards()]
     }
 
-    getCard(cardName) {
+    getCard(cardID) {
         const cards = this.getAllCards()
-        const card = cards.find(card => card.card === cardName)
-        if (!card) throw new MissingReferenceError('Card', cardName)
+        const card = cards.find(card => card.id === cardID)
+        if (!card) throw new MissingReferenceError('Card', cardID)
         return card
     }
 }

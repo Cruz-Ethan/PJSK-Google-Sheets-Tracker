@@ -74,14 +74,14 @@ export default class TeamDatabase {
 
             TeamDatabase.#instance = new TeamDatabase()
             const database = DatabaseHandler.getDatabase(googleSheetsID)
-            const rows = await database.getObjects(TeamDatabase.#sheetName)
+            const rows = await database.getObjects(TeamDatabase.#sheetName, false)
             rows.forEach(row => new Team(
                 row.c[0].v,
                 row.c[1] && row.c[1].v ? TeamDatabase.#cardDatabase.getCard(row.c[1].v) : null,
-                row.c[2] && row.c[2].v ? TeamDatabase.#cardDatabase.getCard(row.c[2].v) : null,
                 row.c[3] && row.c[3].v ? TeamDatabase.#cardDatabase.getCard(row.c[3].v) : null,
-                row.c[4] && row.c[4].v ? TeamDatabase.#cardDatabase.getCard(row.c[4].v) : null,
                 row.c[5] && row.c[5].v ? TeamDatabase.#cardDatabase.getCard(row.c[5].v) : null,
+                row.c[7] && row.c[7].v ? TeamDatabase.#cardDatabase.getCard(row.c[7].v) : null,
+                row.c[9] && row.c[9].v ? TeamDatabase.#cardDatabase.getCard(row.c[9].v) : null,
             ))
         }
         return TeamDatabase.#instance

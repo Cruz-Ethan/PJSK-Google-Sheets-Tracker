@@ -2,20 +2,28 @@ import MissingReferenceError from "../../errors/MissingReferenceError.js"
 import MissingValueError from "../../errors/MissingValueError.js"
 import DatabaseHandler from "../generics/DatabaseHandler.js"
 import SupportUnitDatabase from "./SupportUnitDatabase.js"
+import URLVerifier from "../generics/URLVerifier.js"
 
 class Character {
     static #characters = []
+    static #URL_HEADER = 'https://cruz-ethan.github.io/PJSK-Images/characters/'
+
     #character
     #imageUrl
     #supportUnit
 
-    constructor(character, imageUrl, supportUnit) {
+    constructor(character, id, supportUnit) {
         if(!character) throw new MissingValueError('Character', 'character', character)
-        if(!imageUrl) throw new MissingValueError('Character', 'imageUrl', character)
+        if(!id) throw new MissingValueError('Character', 'id', character)
         if(!supportUnit) throw new MissingValueError('Character', 'supportUnit', character)
 
+        const url = `${Character.#URL_HEADER}${id}.png`
+        if (!URLVerifier.isValidURL(url)) {
+            throw new InvalidURLError(url)
+        }
+
         this.#character = character
-        this.#imageUrl = imageUrl
+        this.#imageUrl = url
         this.#supportUnit = supportUnit
 
         if(!Character.#characters) {
@@ -66,7 +74,7 @@ export default class CharacterDatabase {
 
             CharacterDatabase.#instance = new CharacterDatabase()
             const database = DatabaseHandler.getDatabase(googleSheetsID)
-            const rows = await database.getObjects(CharacterDatabase.#sheetName)
+            const rows = await database.getObjects(CharacterDatabase.#sheetName, false)
             rows.forEach(row => new Character(
                 row.c[0].v,
                 row.c[1].v, 

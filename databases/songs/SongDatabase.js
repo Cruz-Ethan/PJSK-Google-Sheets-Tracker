@@ -1,19 +1,27 @@
 import MissingReferenceError from "../../errors/MissingReferenceError.js"
 import MissingValueError from "../../errors/MissingValueError.js"
+import InvalidURLError from "../../errors/InvalidURLError.js"
 import DatabaseHandler from "../generics/DatabaseHandler.js"
+import URLVerifier from "../generics/URLVerifier.js"
 
 class Song {
     static #songs = []
+    static #URL_HEADER = 'https://cruz-ethan.github.io/PJSK-Images/songs/'
 
     #song
     #imageUrl
 
-    constructor(song, imageUrl) {
+    constructor(song, id) {
         if(!song) throw new MissingValueError('Song', 'song', song)
-        if(!imageUrl) throw new MissingValueError('Song', 'imageUrl', song)
+        if(!id) throw new MissingValueError('Song', 'imageUrl', song)
+
+        const url = `${Song.#URL_HEADER}${id}.png`
+        if(!URLVerifier.isValidURL(url)) {
+            throw new InvalidURLError(url)
+        }
 
         this.#song = song
-        this.#imageUrl = imageUrl
+        this.#imageUrl = url
         
         if(!Song.#songs) {
             Song.#songs = []
@@ -45,7 +53,7 @@ export default class SongDatabase {
             }
             SongDatabase.#instance = new SongDatabase()
             const database = DatabaseHandler.getDatabase(googleSheetsID)
-            const rows = await database.getObjects(SongDatabase.#sheetName)
+            const rows = await database.getObjects(SongDatabase.#sheetName, false)
             rows.forEach(row => new Song(row.c[0].v, row.c[1].v))
         }
         return SongDatabase.#instance
@@ -58,7 +66,9 @@ export default class SongDatabase {
     getSong(songName) {
         const songs = this.getAllSongs()
         const song = songs.find(song => song.song === songName)
-        if(!song) throw new MissingReferenceError('Song', songName)
+        if(!song) {
+            throw new MissingReferenceError('Song', songName)
+        }
         return song
     }
 }

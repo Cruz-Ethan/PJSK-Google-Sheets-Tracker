@@ -104,7 +104,13 @@ const showsTable = document.getElementById('showsTable')
 displayShows()
 
 function displayShows() {
-    showsTable.innerHTML = ''
+    showsTable.innerHTML = `<div class="col-span-7 hidden md:grid grid-cols-7 gap-2 bg-gray-100">
+                    <div class="text-center">Date</div>
+                    <div class="col-span-2">Chart</div>
+                    <div>Score</div>
+                    <div class="">Status</div>
+                    <div class="col-span-2">Perfect Accuracy</div>
+                </div>`
     allShows.sort((a, b) => b.time - a.time)
     allShows.forEach(show => {
         if(!isFilterPassing(show)) {

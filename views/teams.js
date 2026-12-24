@@ -50,11 +50,11 @@ function renderTeamList() {
                         </div>
                     </div>
                     <div class="p-4 2xl:px-16 2xl:py-5 grid grid-cols-[repeat(auto-fit,_minmax(150px,1fr))] sm:grid-cols-5 col-span-4 gap-4 2xl:gap-5 place-items-center">
-                        ${team.leader ? '<img src="' + getImageUrl(team.leader) + '"  class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-square sm:w-full"></div>'}
-                        ${team.subleader ? '<img src="' + getImageUrl(team.subleader) + '"  class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-square sm:w-full"></div>'}
-                        ${team.member1 ? '<img src="' + getImageUrl(team.member1) + '"  class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-square sm:w-full"></div>'}
-                        ${team.member2 ? '<img src="' + getImageUrl(team.member2) + '"  class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-square sm:w-full"></div>'}
-                        ${team.member3 ? '<img src="' + getImageUrl(team.member3) + '" class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-square sm:w-full"></div>'}
+                        ${team.leader ? '<img src="' + getImageUrl(team.leader) + '"  class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-3/2 sm:w-full"></div>'}
+                        ${team.subleader ? '<img src="' + getImageUrl(team.subleader) + '"  class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-3/2 sm:w-full"></div>'}
+                        ${team.member1 ? '<img src="' + getImageUrl(team.member1) + '"  class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-3/2 sm:w-full"></div>'}
+                        ${team.member2 ? '<img src="' + getImageUrl(team.member2) + '"  class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-3/2 sm:w-full"></div>'}
+                        ${team.member3 ? '<img src="' + getImageUrl(team.member3) + '" class="sm:w-full">' : '<div class="bg-gray-200 rounded-lg aspect-3/2 sm:w-full"></div>'}
                     </div>
                 </li>`
     })
